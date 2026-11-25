@@ -1,11 +1,12 @@
 {{> head}}
 <body class="auth-page">
+  {{> themeToggle class="theme-toggle auth-theme-toggle" }}
   <div class="auth-shell">
     <div class="auth-main">
       <div class="w-full max-w-[22rem]">
-        <div class="flex items-center gap-2.5 mb-10">
-          {{> logo class="w-8 h-8" }}
-          <span class="text-sm font-semibold">XianFire Accounting</span>
+        <div class="auth-brand">
+          <img src="/images/djs-logo.svg" alt="DJ's FoodHub logo">
+          <span><b>DJ's ERP</b><small>Accounting</small></span>
         </div>
         <h1 class="auth-title mb-6">Create an account</h1>
         <div id="signup-error" class="text-destructive pb-3 text-[13px] hidden" role="alert"></div>
@@ -21,8 +22,8 @@
           </div>
           <div>
             <label class="field-label" for="password">Password<span class="required">*</span></label>
-            <input id="password" name="password" type="password" class="input" autocomplete="new-password" data-required="Password is required">
-            <p class="field-help">At least {{ minPasswordLength }} characters</p>
+            <input id="password" name="password" type="password" class="input" autocomplete="new-password" data-password-policy data-required="Password is required">
+            {{> passwordRules }}
           </div>
           <div>
             <label class="field-label" for="confirm_password">Confirm password<span class="required">*</span></label>

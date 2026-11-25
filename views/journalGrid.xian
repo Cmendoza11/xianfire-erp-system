@@ -6,9 +6,9 @@
   <main class="flex-1 min-w-0 px-4 md:px-8 py-8">
     <div class="max-w-[75rem] mx-auto">
       {{#if can.write}}
-      {{> pageHeading heading="Journal Entries" actionUrl=urls.accountingJournalNew actionLabel="New journal entry" }}
+      {{> pageHeading heading="Journal Entries" actionUrl=urls.accountingJournalNew actionLabel="New journal entry" exportCsv=true }}
       {{else}}
-      {{> pageHeading heading="Journal Entries" }}
+      {{> pageHeading heading="Journal Entries" exportCsv=true }}
       {{/if}}
       <div class="card">
         <div class="card-header">
@@ -32,7 +32,7 @@
               {{#each entries.items}}
               <tr>
                 <td><a href="{{ viewUrl }}" class="hover:underline font-medium font-mono">{{ entryNumber }}</a></td>
-                <td>{{ entryDate }}</td>
+                <td class="whitespace-nowrap">{{ entryDate }}</td>
                 <td>{{#if reference}}{{ reference }}{{else}}-{{/if}}</td>
                 <td>
                   {{ description }}

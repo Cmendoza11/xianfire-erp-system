@@ -54,6 +54,10 @@ if (!process.env.SESSION_SECRET) {
 }
 
 app.disable("x-powered-by");
+// Behind a host's reverse proxy (e.g. Hostinger) req.ip and req.secure come from X-Forwarded-*; set
+// TRUST_PROXY only there, since trusting the header without a proxy lets clients fake their address.
+const trustProxy = process.env.TRUST_PROXY?.trim();
+if (trustProxy) app.set("trust proxy", /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy);
 app.use(securityHeaders);
 // Receipts are sent as base64 JSON (max 2 MB file), so only the voucher API accepts a bigger body.
 app.use("/api/expense-vouchers", express.json({ limit: "4mb" }));
@@ -70,7 +74,8 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
   rolling: true,
-  cookie: { httpOnly: true, sameSite: "lax", maxAge: 30 * 60_000 }
+  // "auto": Secure over HTTPS, plain on local HTTP.
+  cookie: { httpOnly: true, sameSite: "lax", secure: "auto", maxAge: 30 * 60_000 }
 }));
 app.use(enforceSessionTimeout);
 // Every JSON API: at most 300 requests a minute per address (the other ERP modules use /api/v1).

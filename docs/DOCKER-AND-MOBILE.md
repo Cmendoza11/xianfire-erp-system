@@ -35,11 +35,10 @@ back a page.
 
 1. Copy `DJs-ERP-Accounting.apk` to the phone and open it. Allow "Install unknown apps" for the file manager
    when Android asks.
-2. On first start, enter the server address:
-   - online: `https://accounting.your-domain.com` (your Hostinger domain);
-   - same Wi-Fi as the PC running Docker or Laragon: `http://<PC IP address>:3000` (find it with `ipconfig`;
-     Windows Firewall must allow port 3000).
-3. To point the app at another server later, long-press the app icon and choose **Change server**.
+2. The app opens the live server built into it (`SERVER_URL` in `mobile/android/app/build.gradle`, now
+   `https://clean-coral-coyote-24.hostingersite.com`) and goes straight to the login page.
+3. To use another server (for example `http://<PC IP address>:3000` on the same Wi-Fi while testing),
+   long-press the app icon and choose **Change server**.
 
 ### Build the APK
 

@@ -11,8 +11,10 @@ final class Server {
 
     private Server() {}
 
+    /** The address chosen under "Change server", else the one built into the app (SERVER_URL in app/build.gradle). */
     static String get(Context context) {
-        return prefs(context).getString(KEY_URL, "");
+        String saved = prefs(context).getString(KEY_URL, "");
+        return saved.isEmpty() ? normalize(BuildConfig.SERVER_URL) : saved;
     }
 
     static void save(Context context, String url) {

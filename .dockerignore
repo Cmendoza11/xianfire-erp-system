@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log*
+.env
+.git
+.gitignore
+.vscode
+.claude
+.agents
+storage
+docs
+tests
+mobile
+*.md
+Dockerfile
+docker-compose.yml

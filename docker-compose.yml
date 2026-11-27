@@ -1,0 +1,53 @@
+# XianFires Accounting with its own MySQL 8.
+#   docker compose up -d --build
+#   docker compose exec app node user.js create --name "Admin" --email admin@example.com --password "Your-Pass1!"
+# Open http://localhost:3000 (or the port in APP_PORT). Values come from .env next to this file.
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DOCKER_DB_ROOT_PASSWORD:?set DOCKER_DB_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${DOCKER_DB_NAME:-xianfires_erp}
+      MYSQL_USER: ${DOCKER_DB_USER:-xianfire}
+      MYSQL_PASSWORD: ${DOCKER_DB_PASSWORD:?set DOCKER_DB_PASSWORD in .env}
+      TZ: ${TZ:-Asia/Manila}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DOCKER_DB_NAME:-xianfires_erp}
+      DB_USER: ${DOCKER_DB_USER:-xianfire}
+      DB_PASSWORD: ${DOCKER_DB_PASSWORD}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in .env}
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+      API_CORS_ORIGINS: ${API_CORS_ORIGINS:-}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      ERP_INTERNAL_KEY: ${ERP_INTERNAL_KEY:-}
+      ERP_URL_POS: ${ERP_URL_POS:-}
+      ERP_URL_HR: ${ERP_URL_HR:-}
+      ERP_URL_SCM: ${ERP_URL_SCM:-}
+      ERP_URL_CRM: ${ERP_URL_CRM:-}
+      TZ: ${TZ:-Asia/Manila}
+    volumes:
+      - app-storage:/app/storage
+
+volumes:
+  db-data:
+  app-storage:

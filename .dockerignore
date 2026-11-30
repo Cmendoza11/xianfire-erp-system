@@ -4,7 +4,6 @@ npm-debug.log*
 .git
 .gitignore
 .vscode
-.claude
 .agents
 storage
 docs

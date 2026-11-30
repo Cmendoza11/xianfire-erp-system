@@ -3,6 +3,9 @@
 This is the API the other ERP systems (for example Inventory, Payroll, Point of Sale, Procurement)
 use to share data with the accounting system. Every system gets its own API key and permissions.
 
+New here? Start with [INTEGRATION-GUIDE.md](INTEGRATION-GUIDE.md): copy-ready code for Node.js, Next.js,
+Nuxt and Laravel.
+
 - **Base URL:** `http://<accounting-server>:3000/api/v1`
 - **Format:** JSON in, JSON out (`Content-Type: application/json` on every POST/PATCH)
 - **Dates:** `YYYY-MM-DD` · **Amounts:** numbers in the ledger currency (e.g. `1500.50`)
